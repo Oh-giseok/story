@@ -2,6 +2,12 @@
 
 Story는 Flask로 만든 소셜 미디어 웹 애플리케이션입니다. 사용자는 계정을 만들고 서로 연결해 게시물과 짧은 스토리를 공유하고, 릴스 영상을 보고, 댓글과 좋아요를 주고받으며 1:1 메시지를 보낼 수 있습니다.
 
+## 데모
+
+- 사이트: <https://story-test.onrender.com>
+- 데모 계정: `seed_mori_cafe` / `1234` (그 밖의 `seed_*` 계정도 비밀번호 `1234`)
+- 무료 호스팅이라 한동안 접속이 없으면 첫 화면이 열리기까지 1분 정도 걸릴 수 있습니다.
+
 ## 주요 기능
 
 - **회원 및 프로필**: 가입, 로그인, 계정 정보 찾기, 프로필 수정, 계정 비활성화 및 삭제 요청
@@ -165,9 +171,10 @@ erDiagram
 
 ```text
 .
-├── dockerfile                 # Python 이미지, 시스템 패키지, Gunicorn 실행 설정
+├── Dockerfile                 # Python 이미지, 시스템 패키지, Gunicorn 실행 설정
 ├── requirements.txt           # Python 패키지 버전
-├── render.yaml                # Render 웹 서비스 및 PostgreSQL 설정
+├── render.yaml                # Render 웹 서비스 설정
+├── migrate_sqlite_to_postgres.py  # 로컬 SQLite 데이터를 Postgres로 복사
 ├── config.py                  # Flask 및 기본 DB 설정
 ├── migrations/                # Flask-Migrate/Alembic 마이그레이션
 ├── seed.py                    # 개발용 데이터 준비 스크립트
@@ -252,7 +259,7 @@ Supabase Storage를 사용할 때는 `SUPABASE_URL`과 비밀 키를 함께 설�
 
 ## 배포 참고
 
-저장소의 `render.yaml`은 Docker 기반 웹 서비스와 PostgreSQL 데이터베이스를 정의합니다. Render 대시보드 또는 Blueprint 배포 시 서비스에 `SECRET_KEY` 생성과 DB 연결 URL 설정을 제공하도록 작성되어 있습니다. 영속 업로드가 필요하면 Render 환경 변수에 Supabase Storage 설정도 추가해야 합니다. 비밀 키는 저장소에 직접 커밋하지 말고 호스팅 서비스의 환경 변수로 관리하세요.
+저장소의 `render.yaml`은 Render 웹 서비스를 정의합니다. Render 무료 PostgreSQL은 30일 후 만료되므로 데이터베이스는 Neon 무료 PostgreSQL을 사용하며, 연결 주소는 Render 대시보드의 Environment에서 `DATABASE_URL`로 직접 설정합니다. 로컬 `instance/story.db`의 데이터는 `DATABASE_URL`을 대상 DB로 지정한 뒤 `python migrate_sqlite_to_postgres.py`로 복사할 수 있습니다(`--dry-run`으로 미리 확인, 스토리 만료일은 기본 10년 연장). 영속 업로드가 필요하면 Render 환경 변수에 Supabase Storage 설정도 추가해야 합니다. 비밀 키는 저장소에 직접 커밋하지 말고 호스팅 서비스의 환경 변수로 관리하세요.
 
 ## 개발 참고
 
