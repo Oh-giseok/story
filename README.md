@@ -4,7 +4,7 @@ Story는 Flask로 만든 소셜 미디어 웹 애플리케이션입니다. 사�
 
 ## 데모
 
-- 사이트: <https://story-test.onrender.com>
+- 사이트: <https://story-sns.onrender.com>
 - 데모 계정: `seed_mori_cafe` / `1234` (그 밖의 `seed_*` 계정도 비밀번호 `1234`)
 - 무료 호스팅이라 한동안 접속이 없으면 첫 화면이 열리기까지 1분 정도 걸릴 수 있습니다.
 
