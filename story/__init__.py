@@ -67,6 +67,13 @@ def create_app():
         connect_args.setdefault('timeout', 30)
         engine_options['connect_args'] = connect_args
         app.config['SQLALCHEMY_ENGINE_OPTIONS'] = engine_options
+    else:
+        # Neon 같은 외부 Postgres는 오래 쉬던 연결을 끊는다. 끊긴 연결을 그대로 쓰면
+        # 한동안 아무도 안 쓴 뒤 첫 요청(예: 로그인)이 500이 되므로, 쓰기 전에 확인하고 다시 연결한다.
+        engine_options = dict(app.config.get('SQLALCHEMY_ENGINE_OPTIONS') or {})
+        engine_options.setdefault('pool_pre_ping', True)
+        engine_options.setdefault('pool_recycle', 300)
+        app.config['SQLALCHEMY_ENGINE_OPTIONS'] = engine_options
 
     if not app.config.get('SECRET_KEY'):
         app.config['SECRET_KEY'] = 'dev-secret-key'
