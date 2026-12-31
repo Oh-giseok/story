@@ -91,7 +91,8 @@ def create_app():
             return url_for('static', filename=img_url)
         if img_url.startswith('http://') or img_url.startswith('https://') or img_url.startswith('/'):
             return img_url
-        if img_url.startswith('profile/') or img_url.startswith('photo/'):
+        # 시드 계정 사진은 static/seed_media/ 아래에 있으므로 profile/을 붙이지 않는다
+        if img_url.startswith(('profile/', 'photo/', 'seed_media/')):
             return url_for('static', filename=img_url)
         return url_for('static', filename='profile/' + img_url)
 
