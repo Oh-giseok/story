@@ -57,7 +57,7 @@
                    aria-label="{{ story.user.username }}님의 스토리">
                     <div class="insta-story-ring">
                         {% if story.user.profile_img_url %}
-                            <img src="{{ url_for('static', filename=story.user.profile_img_url) }}"
+                            <img src="{{ story.user.profile_img_url | media_url }}"
                                  alt="" class="insta-story-img">
                         {% else %}
                             <div class="insta-story-no-img">

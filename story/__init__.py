@@ -88,7 +88,8 @@ def create_app():
         if not img_url:
             return url_for('static', filename='photo/default_profile.png')
         if img_url.startswith('sb:'):
-            return url_for('static', filename=img_url)
+            # Supabase 주소를 바로 준다. /static/sb:...로 주면 매번 서버를 한 번 더 거쳐 사진이 늦게 뜬다
+            return media_url(img_url)
         if img_url.startswith('http://') or img_url.startswith('https://') or img_url.startswith('/'):
             return img_url
         # 시드 계정 사진은 static/seed_media/ 아래에 있으므로 profile/을 붙이지 않는다

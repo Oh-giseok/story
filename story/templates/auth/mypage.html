@@ -151,7 +151,7 @@
     <div class="d-flex align-items-start gap-4">
         <!-- 프로필 이미지 -->
         {% if user.profile_img_url %}
-        <img src="{{ url_for('static', filename=user.profile_img_url) }}"
+        <img src="{{ user.profile_img_url | media_url }}"
              alt="{{ user.name or user.username }} 프로필 이미지"
              width="100" height="100"
              class="rounded-circle flex-shrink-0"
@@ -240,7 +240,7 @@
                         <div class="list-group-item d-flex align-items-center gap-3 py-3">
                             <a href="{{ url_for('auth.mypage', user_id=friend.id) }}" class="d-flex align-items-center gap-3 text-decoration-none text-dark flex-grow-1 min-w-0">
                                 {% if friend.profile_img_url %}
-                                <img src="{{ url_for('static', filename=friend.profile_img_url) }}" alt="" class="rounded-circle flex-shrink-0" width="42" height="42" style="object-fit: cover;">
+                                <img src="{{ friend.profile_img_url | media_url }}" alt="" class="rounded-circle flex-shrink-0" width="42" height="42" style="object-fit: cover;">
                                 {% else %}
                                 <i class="bi bi-person-circle fs-2 text-secondary flex-shrink-0" aria-hidden="true"></i>
                                 {% endif %}
@@ -290,7 +290,7 @@
                         <div class="list-group-item d-flex align-items-center gap-3 py-3">
                             <a href="{{ url_for('auth.mypage', user_id=friend_user.id) }}" class="d-flex align-items-center gap-3 text-decoration-none text-dark flex-grow-1 min-w-0">
                                 {% if friend_user.profile_img_url %}
-                                <img src="{{ url_for('static', filename=friend_user.profile_img_url) }}" alt="" class="rounded-circle flex-shrink-0" width="42" height="42" style="object-fit: cover;">
+                                <img src="{{ friend_user.profile_img_url | media_url }}" alt="" class="rounded-circle flex-shrink-0" width="42" height="42" style="object-fit: cover;">
                                 {% else %}
                                 <i class="bi bi-person-circle fs-2 text-secondary flex-shrink-0" aria-hidden="true"></i>
                                 {% endif %}
@@ -322,7 +322,7 @@
                         <div class="list-group-item d-flex align-items-center gap-3 py-3">
                             <a href="{{ url_for('auth.mypage', user_id=friend_user.id) }}" class="d-flex align-items-center gap-3 text-decoration-none text-dark flex-grow-1 min-w-0">
                                 {% if friend_user.profile_img_url %}
-                                <img src="{{ url_for('static', filename=friend_user.profile_img_url) }}" alt="" class="rounded-circle flex-shrink-0" width="42" height="42" style="object-fit: cover;">
+                                <img src="{{ friend_user.profile_img_url | media_url }}" alt="" class="rounded-circle flex-shrink-0" width="42" height="42" style="object-fit: cover;">
                                 {% else %}
                                 <i class="bi bi-person-circle fs-2 text-secondary flex-shrink-0" aria-hidden="true"></i>
                                 {% endif %}
@@ -381,7 +381,7 @@
                  id="post-card-{{ post.id }}"
                  data-user-id="{{ post.user_id }}"
                  data-user-name="{{ post.user.username }}"
-                 data-user-img="{{ url_for('static', filename=post.user.profile_img_url) if post.user.profile_img_url else '' }}">
+                 data-user-img="{{ post.user.profile_img_url | media_url if post.user.profile_img_url else '' }}">
 
                 {% set img_url = post.thumbnail_url or post.media_url %}
 
@@ -419,7 +419,7 @@
                              data-comment-id="{{ comment.id }}"
                              data-user-id="{{ comment.user_id }}"
                              data-user-name="{{ comment.user.username }}"
-                             data-user-img="{{ url_for('static', filename=comment.user.profile_img_url) if comment.user.profile_img_url else '' }}">
+                             data-user-img="{{ comment.user.profile_img_url | media_url if comment.user.profile_img_url else '' }}">
                             {{ comment.content }}
                         </div>
                         {% endfor %}
@@ -446,7 +446,7 @@
             <div class="post-card position-relative overflow-hidden rounded" style="cursor: pointer;"
                  onclick="openReelDetailModal({{ reel.id }})" id="reel-card-{{ reel.id }}"
                  data-user-name="{{ reel.user_id == user.id and user.username or '' }}"
-                 data-user-img="{{ url_for('static', filename=user.profile_img_url) if user.profile_img_url else '' }}">
+                 data-user-img="{{ user.profile_img_url | media_url if user.profile_img_url else '' }}">
                 {% set thumbnail_img_url = reel.thumbnail_img_url or '' %}
                 {% set normalized_thumbnail_path = thumbnail_img_url.replace('\\', '/') %}
                 {% set thumbnail = normalized_thumbnail_path.split('/')[-1] %}
@@ -469,7 +469,7 @@
                         {% for comment in reel_comments_by_id.get(reel.id, []) %}
                         {% set comment_user = reel_comment_users.get(comment.user_id) %}
                         <div class="comment-item" data-user-name="{{ comment_user.username if comment_user else '' }}"
-                             data-user-img="{{ url_for('static', filename=comment_user.profile_img_url) if comment_user and comment_user.profile_img_url else '' }}">{{ comment.content }}</div>
+                             data-user-img="{{ comment_user.profile_img_url | media_url if comment_user and comment_user.profile_img_url else '' }}">{{ comment.content }}</div>
                         {% endfor %}
                     </div>
                 </div>
@@ -498,7 +498,7 @@
                  data-post-id="{{ post.id }}"
                  data-user-id="{{ post.user_id }}"
                  data-user-name="{{ post.user.username }}"
-                 data-user-img="{{ url_for('static', filename=post.user.profile_img_url) if post.user.profile_img_url else '' }}">
+                 data-user-img="{{ post.user.profile_img_url | media_url if post.user.profile_img_url else '' }}">
                 {% set img_url = post.thumbnail_url or post.media_url %}
                 {% set first_img = img_url.split(',')[0] if img_url else '' %}
                 {% if first_img.lower().endswith(('.mp4', '.mov', '.webm')) %}
@@ -529,7 +529,7 @@
                         {% for comment in post.comments %}
                         <div class="comment-item" data-comment-id="{{ comment.id }}" data-user-id="{{ comment.user_id }}"
                              data-user-name="{{ comment.user.username }}"
-                             data-user-img="{{ url_for('static', filename=comment.user.profile_img_url) if comment.user.profile_img_url else '' }}">{{ comment.content }}</div>
+                             data-user-img="{{ comment.user.profile_img_url | media_url if comment.user.profile_img_url else '' }}">{{ comment.content }}</div>
                         {% endfor %}
                     </div>
                 </div>

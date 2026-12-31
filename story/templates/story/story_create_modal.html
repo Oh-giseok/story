@@ -33,7 +33,7 @@
                         <div class="col-md-5 d-flex flex-column p-3" style="min-height: 420px;">
                             <div class="d-flex align-items-center gap-3 border-bottom pb-3 mb-3">
                                 {% if g.user and g.user.profile_img_url %}
-                                <img src="{{ url_for('static', filename=g.user.profile_img_url) }}" alt="{{ g.user.username }} 프로필 이미지" class="rounded-circle" width="40" height="40" style="object-fit: cover;">
+                                <img src="{{ g.user.profile_img_url | media_url }}" alt="{{ g.user.username }} 프로필 이미지" class="rounded-circle" width="40" height="40" style="object-fit: cover;">
                                 {% else %}
                                 <i class="bi bi-person-circle fs-2 text-secondary" aria-hidden="true"></i>
                                 {% endif %}

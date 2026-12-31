@@ -45,7 +45,7 @@ def _story_payload(item):
         'modify_url': url_for('story.modify', story_id=item.id),
         'delete_url': url_for('story.delete', story_id=item.id),
         'username': item.user.username,
-        'profile_url': url_for('static', filename=item.user.profile_img_url) if item.user.profile_img_url else None,
+        'profile_url': resolve_media_url(item.user.profile_img_url) if item.user.profile_img_url else None,
         'profile_page_url': url_for('auth.mypage', user_id=item.user_id),
         'stories': [{
             'id': story.id,
@@ -57,7 +57,7 @@ def _story_payload(item):
             'modify_url': url_for('story.modify', story_id=story.id),
             'delete_url': url_for('story.delete', story_id=story.id),
             'username': story.user.username,
-            'profile_url': url_for('static', filename=story.user.profile_img_url) if story.user.profile_img_url else None,
+            'profile_url': resolve_media_url(story.user.profile_img_url) if story.user.profile_img_url else None,
             'profile_page_url': url_for('auth.mypage', user_id=story.user_id),
         } for story in Story.query.filter(
             Story.user_id == item.user_id,
@@ -75,7 +75,7 @@ def _adjacent_story_payload(item):
         'media_url': resolve_media_url(item.media_url),
         'is_video': _is_video_media(item.media_url),
         'username': item.user.username,
-        'profile_url': url_for('static', filename=item.user.profile_img_url) if item.user.profile_img_url else None,
+        'profile_url': resolve_media_url(item.user.profile_img_url) if item.user.profile_img_url else None,
         'created_label': current_app.jinja_env.filters['time_ago_local'](item.create_date),
     }
 

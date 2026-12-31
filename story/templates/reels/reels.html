@@ -304,7 +304,7 @@ body:has(.reels-feed) main.py-4 { padding-top: 0 !important; padding-bottom: 0 !
                 {% if owner and owner.profile_img_url %}
                     <img
                         class="reel-owner-profile rounded-circle"
-                        src="{{ url_for('static', filename=owner.profile_img_url) }}"
+                        src="{{ owner.profile_img_url | media_url }}"
                         alt=""
                     >
                 {% else %}

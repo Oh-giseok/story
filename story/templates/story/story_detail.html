@@ -33,7 +33,7 @@
 
                     {% if prev_story2.user.profile_img_url %}
                         <img class="adjacent-profile-img"
-                             src="{{ url_for('static', filename=prev_story2.user.profile_img_url) }}"
+                             src="{{ prev_story2.user.profile_img_url | media_url }}"
                              alt="프로필 이미지">
                     {% else %}
                         <div class="adjacent-profile-default">
@@ -75,7 +75,7 @@
 
                     {% if prev_story.user.profile_img_url %}
                         <img class="adjacent-profile-img"
-                             src="{{ url_for('static', filename=prev_story.user.profile_img_url) }}"
+                             src="{{ prev_story.user.profile_img_url | media_url }}"
                              alt="프로필 이미지">
                     {% else %}
                         <div class="adjacent-profile-default">
@@ -122,7 +122,7 @@
 
             {% if story.user.profile_img_url %}
 
-                <img src="{{ url_for('static', filename=story.user.profile_img_url) }}"
+                <img src="{{ story.user.profile_img_url | media_url }}"
                      alt="프로필 이미지"
                      class="story-viewer-profile">
 
@@ -269,7 +269,7 @@
                     {% if next_story.user.profile_img_url %}
 
                         <img class="adjacent-profile-img"
-                             src="{{ url_for('static', filename=next_story.user.profile_img_url) }}"
+                             src="{{ next_story.user.profile_img_url | media_url }}"
                              alt="프로필 이미지">
 
                     {% else %}
@@ -327,7 +327,7 @@
                     {% if next_story2.user.profile_img_url %}
 
                         <img class="adjacent-profile-img"
-                             src="{{ url_for('static', filename=next_story2.user.profile_img_url) }}"
+                             src="{{ next_story2.user.profile_img_url | media_url }}"
                              alt="프로필 이미지">
 
                     {% else %}
@@ -388,7 +388,7 @@
                         <div class="col-md-5 d-flex flex-column p-3" style="min-height: 420px;">
                             <div class="d-flex align-items-center gap-3 border-bottom pb-3 mb-3">
                                 {% if g.user.profile_img_url %}
-                                <img src="{{ url_for('static', filename=g.user.profile_img_url) }}" alt="{{ g.user.username }} 프로필 이미지" class="rounded-circle" width="40" height="40" style="object-fit: cover;">
+                                <img src="{{ g.user.profile_img_url | media_url }}" alt="{{ g.user.username }} 프로필 이미지" class="rounded-circle" width="40" height="40" style="object-fit: cover;">
                                 {% else %}
                                 <i class="bi bi-person-circle fs-2 text-secondary" aria-hidden="true"></i>
                                 {% endif %}
@@ -443,7 +443,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             created_label: {{ (s.create_date | time_ago_local) | tojson }},
             username: {{ s.user.username | tojson }},
-            profile_url: {% if s.user.profile_img_url %}{{ url_for('static', filename=s.user.profile_img_url) | tojson }}{% else %}null{% endif %},
+            profile_url: {% if s.user.profile_img_url %}{{ s.user.profile_img_url | media_url | tojson }}{% else %}null{% endif %},
             profile_page_url: {{ url_for('auth.mypage', user_id=s.user_id) | tojson }},
 
             is_owner:

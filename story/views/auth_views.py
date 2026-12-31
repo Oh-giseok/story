@@ -17,7 +17,7 @@ from story.models import (
     Friendship,
     Notification,
 )
-from story.media_storage import upload_media
+from story.media_storage import media_url, upload_media
 
 bp = Blueprint('auth', __name__, url_prefix='/auth')
 
@@ -477,7 +477,7 @@ def send_friend_request(target_id):
         'friendship_pending': True,
         'actor_id': g.user.id,
         'actor_username': g.user.username,
-        'actor_profile_img_url': g.user.profile_img_url,
+        'actor_profile_img_url': media_url(g.user.profile_img_url) if g.user.profile_img_url else None,
         'message': f'{g.user.username}님이 친구 요청을 보냈습니다.',
         'url': url_for('auth.mypage', user_id=g.user.id),
         'created_at': now.isoformat(),

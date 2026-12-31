@@ -388,7 +388,7 @@ def add_comment(reel_id):
                 'username': user.username if user else '',
                 'comment': {
                     'user_name': user.username if user else '',
-                    'profile_img_url': url_for('static', filename=user.profile_img_url) if user and user.profile_img_url else '',
+                    'profile_img_url': media_url(user.profile_img_url) if user and user.profile_img_url else '',
                     'content': comment.content,
                 },
             })
@@ -507,7 +507,7 @@ def detail_reel(reel_id):
                 'id': c.id,
                 'user_id': c.user_id,
                 'username': comment_users[c.user_id].username,
-                'profile': url_for('static', filename=comment_users[c.user_id].profile_img_url)
+                'profile': media_url(comment_users[c.user_id].profile_img_url)
                     if comment_users[c.user_id].profile_img_url else '',
                 'content': c.content
             } for c in comments],

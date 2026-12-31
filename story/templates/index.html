@@ -175,7 +175,7 @@
 
                         {% if story.user and story.user.profile_img_url %}
                             <img
-                                    src="{{ url_for('static', filename=story.user.profile_img_url) }}"
+                                    src="{{ story.user.profile_img_url | media_url }}"
                                     class="insta-story-img"
                                     style="width: 66px; height: 66px; object-fit:
                                     cover; border-radius: 50%; border: 2px solid #ffffff;"

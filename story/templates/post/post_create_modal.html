@@ -34,7 +34,7 @@
                         <div class="col-md-5 d-flex flex-column p-3 border-start">
                             <div class="d-flex align-items-center mb-3">
                                 {% if g.user and g.user.profile_img_url %}
-                                <img src="{{ url_for('static', filename=g.user.profile_img_url) }}" alt="프로필" class="rounded-circle me-2" width="32" height="32" style="object-fit: cover;">
+                                <img src="{{ g.user.profile_img_url | media_url }}" alt="프로필" class="rounded-circle me-2" width="32" height="32" style="object-fit: cover;">
                                 {% else %}
                                 <i class="bi bi-person-circle fs-4 me-2 text-secondary"></i>
                                 {% endif %}

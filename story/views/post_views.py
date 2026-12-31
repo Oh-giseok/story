@@ -5,7 +5,7 @@ import secrets
 from story import db
 from story.models import Post, User, PostLike, PostComment, PostRepost, Story, Notification
 from story.time_utils import utc_isoformat, kst_now_naive, utc_now_naive
-from story.media_storage import create_signed_upload_url, has_image_signature, upload_media, verify_stored_image
+from story.media_storage import create_signed_upload_url, has_image_signature, media_url, upload_media, verify_stored_image
 from story.views.story_views import get_unique_story_list
 
 # /post 경로로 들어오는 요청들을 처리할 블루프린트 생성
@@ -265,7 +265,7 @@ def comment(post_id):
             )
 
         # profile_img_url 경로 생성 (Flask static 파일 경로 처리)
-        profile_img_url = url_for('static', filename=user.profile_img_url) if (user and user.profile_img_url) else ''
+        profile_img_url = media_url(user.profile_img_url) if (user and user.profile_img_url) else ''
 
         return jsonify({
             'success': True,
@@ -293,7 +293,7 @@ def _emit_post_notification(notification, actor, post, action, comment_content=N
         'post_id': notification.post_id,
         'actor_id': actor.id,
         'actor_username': actor.username,
-        'actor_profile_img_url': actor.profile_img_url,
+        'actor_profile_img_url': media_url(actor.profile_img_url) if actor.profile_img_url else None,
         'message': f'{actor.username}{action}',
         'comment_content': comment_content if notification.type == 'post_comment' else None,
         'url': url_for('main.index'),

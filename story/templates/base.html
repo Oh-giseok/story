@@ -526,7 +526,7 @@
         </a>
         <a href="{{ url_for('auth.mypage') }}" class="bottom-nav-item {{ 'active' if request.endpoint in ['auth.mypage', 'auth.profile_edit'] else '' }}" title="마이페이지" {% if request.endpoint in ['auth.mypage', 'auth.profile_edit'] %}aria-current="page"{% endif %}>
             {% if g.user and g.user.profile_img_url %}
-                <img class="bottom-nav-avatar" src="{{ url_for('static', filename=g.user.profile_img_url) }}" alt="{{ g.user.username }} 프로필 이미지">
+                <img class="bottom-nav-avatar" src="{{ g.user.profile_img_url | media_url }}" alt="{{ g.user.username }} 프로필 이미지">
             {% else %}
                 <i class="bi bi-person-circle fs-4" aria-hidden="true"></i>
             {% endif %}

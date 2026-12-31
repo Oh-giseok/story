@@ -34,7 +34,7 @@
             <div class="card-body d-flex align-items-center gap-3">
                 <a class="d-flex align-items-center gap-3 text-decoration-none text-dark min-w-0 flex-grow-1" href="{{ url_for('auth.mypage', user_id=user.id) }}">
                 {% if user.profile_img_url %}
-                    <img class="search-user-avatar rounded-circle" src="{{ url_for('static', filename=user.profile_img_url) }}" alt="">
+                    <img class="search-user-avatar rounded-circle" src="{{ user.profile_img_url | media_url }}" alt="">
                 {% else %}
                     <i class="bi bi-person-circle search-user-avatar fs-1 text-secondary" aria-hidden="true"></i>
                 {% endif %}
@@ -86,7 +86,7 @@
              onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openPostDetailModal({{ post.id }}); }"
              id="post-card-{{ post.id }}" data-user-id="{{ post.user_id }}"
              data-user-name="{{ post.user.username if post.user else '' }}"
-             data-user-img="{{ url_for('static', filename=post.user.profile_img_url) if post.user and post.user.profile_img_url else '' }}">
+             data-user-img="{{ post.user.profile_img_url | media_url if post.user and post.user.profile_img_url else '' }}">
             <div class="card-body d-flex align-items-center gap-3">
                 {% if post_media %}<img class="search-result-image rounded" src="{{ post_media | media_url }}" alt="포스트 미디어">{% endif %}
                 <div class="min-w-0">
@@ -104,7 +104,7 @@
                     {% for comment in post.comments %}
                     <div class="comment-item" data-comment-id="{{ comment.id }}" data-user-id="{{ comment.user_id }}"
                          data-user-name="{{ comment.user.username if comment.user else '' }}"
-                         data-user-img="{{ url_for('static', filename=comment.user.profile_img_url) if comment.user and comment.user.profile_img_url else '' }}">{{ comment.content }}</div>
+                         data-user-img="{{ comment.user.profile_img_url | media_url if comment.user and comment.user.profile_img_url else '' }}">{{ comment.content }}</div>
                     {% endfor %}
                 </div>
             </div>

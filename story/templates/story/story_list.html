@@ -43,7 +43,7 @@
                 <!-- 스토리 링 및 프로필 -->
                 <div class="insta-story-ring">
                     {% if story.user.profile_img_url %}
-                        <img src="{{ url_for('static', filename=story.user.profile_img_url) }}"
+                        <img src="{{ story.user.profile_img_url | media_url }}"
                              alt="프로필 이미지"
                              class="insta-story-img">
                     {% else %}
