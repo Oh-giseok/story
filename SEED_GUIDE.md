@@ -14,7 +14,8 @@ python seed.py --reset-seed
 ```
 
 - `--dry-run` prints the currently identified Seed rows and media candidates. It does not create tables, run schema migrations, write media, or modify the database.
-- The default command is additive. It inserts missing records and leaves existing rows intact.
+- The default command is additive. It inserts missing records and leaves existing rows intact. The one exception is seed stories: their expiry is extended so they stay visible in the demo.
+- Seed stories expire after 10 years (`SEED_STORY_LIFETIME`) instead of 24 hours. Stories that users upload still expire after 24 hours.
 - `--migrate-seed-media-v4` removes first-run Seed posts/reels/stories and obsolete legacy accounts, migrates the active Seed profiles/posts/stories to real JPG assets, and retains posts with ordinary-user activity by updating only their media path. Take a database backup before running it. Run `python seed.py` after migration to refill missing Seed rows.
 - `--reset-seed` replaces only content rows whose media paths/filenames match the Seed markers. It stops before deleting anything if it finds ambiguous account identity, unmarked content owned by a Seed account, or external reactions on Seed media.
 

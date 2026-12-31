@@ -307,6 +307,10 @@ def _is_seed_reel(reel, owner_slug):
     ))
 
 
+# 시드 스토리는 포트폴리오 데모용이라 24시간에 사라지지 않게 둔다. 사용자가 올린 스토리는 그대로 24시간 뒤 만료된다
+SEED_STORY_LIFETIME = timedelta(days=3650)
+
+
 def _is_seed_story(story, owner_slug):
     path = (story.media_url or "").lstrip("/").removeprefix("static/")
     return path.startswith("seed_media/stories/") and owner_slug in Path(path).name or (
@@ -684,7 +688,7 @@ def _create_seed_rows(assets):
     now = datetime.utcnow()
     counts = {key: 0 for key in ("Users", "Posts", "Post Images", "Post Likes", "Post Comments", "Post Reposts",
                                   "Reels", "Reel Likes", "Reel Comments", "Stories", "Story Images", "Story Videos",
-                                  "Story Likes", "Friendships", "Notifications")}
+                                  "Story Likes", "Friendships", "Notifications", "Stories Extended")}
     users = {}
     for index, (slug, name, intro, topic, _hue, _captions) in enumerate(PEOPLE):
         username, email = f"seed_{slug}", f"seed_{slug}@5tory.local"
@@ -757,6 +761,11 @@ def _create_seed_rows(assets):
 
         existing_stories = [row for row in Story.query.filter_by(user_id=user.id).all() if _is_seed_story(row, slug)]
         existing_stories.sort(key=lambda row: (row.create_date, row.id))
+        # 예전에 24시간 만료로 넣은 시드 스토리도 데모에서 계속 보이게 만료를 늘린다
+        for row in existing_stories:
+            if row.expires_at is None or row.expires_at < now + SEED_STORY_LIFETIME - timedelta(days=1):
+                row.expires_at = now + SEED_STORY_LIFETIME
+                counts["Stories Extended"] += 1
         story_rows.extend((row, slug, _story_order(row, index)) for index, row in enumerate(existing_stories))
         story_count = len(existing_stories)
         existing_story_media = {row.media_url for row in existing_stories}
@@ -770,7 +779,7 @@ def _create_seed_rows(assets):
             thumb = f"seed_media/story_videos/v3/{slug}_thumb.jpg" if is_video else media
             story = Story(user_id=user.id, media_url=media, thumbnail_url=thumb,
                           caption=STORY_CAPTIONS[story_index], create_date=created,
-                          expires_at=now + timedelta(hours=24 - story_index % 8))
+                          expires_at=now + SEED_STORY_LIFETIME)
             db.session.add(story); db.session.flush()
             story_rows.append((story, slug, story_index)); existing_story_media.add(media); story_count += 1
             counts["Stories"] += 1
