@@ -415,7 +415,10 @@
                 <h2 class="fs-5 mb-1" id="deleteStoryModalTitle">스토리를 삭제할까요?</h2>
                 <small class="text-secondary">이 스토리를 삭제하시겠어요?</small>
             </div>
-            <a href="{{ url_for('story.delete', story_id=story.id) }}" class="btn btn-action text-danger fw-bold" id="confirmStoryDelete">삭제</a>
+            <form method="post" action="{{ url_for('story.delete', story_id=story.id) }}" id="confirmStoryDeleteForm" class="d-grid">
+                <input type="hidden" name="csrf_token" value="{{ global_csrf_token() }}">
+                <button type="submit" class="btn btn-action text-danger fw-bold" id="confirmStoryDelete">삭제</button>
+            </form>
             <button type="button" class="btn btn-action text-dark" data-bs-dismiss="modal">취소</button>
         </div>
     </div>
@@ -517,11 +520,11 @@ document.addEventListener("DOMContentLoaded", () => {
             if (ownerMenuButton && window.bootstrap?.Dropdown) {
                 window.bootstrap.Dropdown.getOrCreateInstance(ownerMenuButton).hide();
             }
-            const confirmButton = document.getElementById('confirmStoryDelete');
+            const confirmForm = document.getElementById('confirmStoryDeleteForm');
             const deleteUrl = deleteButton.dataset.deleteUrl;
             const deleteModal = document.getElementById('deleteStoryModal');
-            if (confirmButton && deleteUrl && deleteModal && window.bootstrap?.Modal) {
-                confirmButton.href = deleteUrl;
+            if (confirmForm && deleteUrl && deleteModal && window.bootstrap?.Modal) {
+                confirmForm.action = deleteUrl;
                 window.bootstrap.Modal.getOrCreateInstance(deleteModal).show();
             }
             return;

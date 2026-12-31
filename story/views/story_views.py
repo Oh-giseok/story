@@ -1,11 +1,13 @@
 import os
 from datetime import timedelta
 from collections import defaultdict
-from flask import Blueprint, render_template, request, redirect, url_for, current_app, g, jsonify, flash
+from flask import Blueprint, render_template, request, redirect, url_for, current_app, g, jsonify, flash, abort
+from flask_wtf.csrf import validate_csrf
+from wtforms.validators import ValidationError
 
 from story import db
 from story.forms import StoryForm
-from story.models import Story
+from story.models import Story, StoryLikes
 from story.time_utils import kst_now_naive
 from story.media_storage import media_content_type, media_url as resolve_media_url, upload_media
 
@@ -261,13 +263,20 @@ def modify(story_id):
 
 
 # 스토리 삭제
-@bp.route('/delete/<int:story_id>/')
+# 주소를 여는 것(GET)만으로 지워지지 않게 POST와 CSRF 토큰을 요구한다
+@bp.route('/delete/<int:story_id>/', methods=['POST'])
 def delete(story_id):
+    try:
+        validate_csrf(request.form.get('csrf_token'))
+    except ValidationError:
+        abort(400)
     story = Story.query.get_or_404(story_id)
 
     if story.user_id != g.user.id:
         return redirect(url_for('story.story_list'))
 
+    # 좋아요를 먼저 지운다. 그대로 지우면 좋아요의 story_id를 비우려다 NOT NULL 제약에 걸려 500이 된다
+    StoryLikes.query.filter_by(story_id=story.id).delete(synchronize_session=False)
     db.session.delete(story)
     db.session.commit()
 
